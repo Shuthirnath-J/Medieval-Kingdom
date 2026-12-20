@@ -1,0 +1,12 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+model Player { id String @id @default(uuid()) campaigns Campaign[] createdAt DateTime @default(now()) }
+model Campaign { id String @id @default(uuid()) playerId String? player Player? @relation(fields: [playerId], references: [id]) kingdom Kingdom? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt }
+model Kingdom { id String @id @default(uuid()) campaignId String @unique campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade) name String rulerName String year Int @default(1) season String treasury Int territories Territory[] nobles Noble[] chronicle ChronicleEntry[] }
+model Territory { id String @id @default(uuid()) kingdomId String kingdom Kingdom @relation(fields: [kingdomId], references: [id], onDelete: Cascade) name String population Int foodProduction Int foodConsumption Int foodReserves Int taxableValue Int taxRate Float nobles Noble[] @@index([kingdomId]) }
+model Noble { id String @id @default(uuid()) kingdomId String kingdom Kingdom @relation(fields: [kingdomId], references: [id], onDelete: Cascade) territoryId String territory Territory @relation(fields: [territoryId], references: [id]) name String title String loyalty Int trust Int ambition Int greed Int courage Int intelligence Int influence Int militaryStrength Int stance String }
+model ChronicleEntry { id String @id @default(uuid()) kingdomId String kingdom Kingdom @relation(fields: [kingdomId], references: [id], onDelete: Cascade) year Int season String title String body String createdAt DateTime @default(now()) @@index([kingdomId, createdAt]) }
+model TreasuryTransaction { id String @id @default(uuid()) kingdomId String amount Int reason String createdAt DateTime @default(now()) }
+model RoyalOrder { id String @id @default(uuid()) kingdomId String status String type String payload Json createdAt DateTime @default(now()) }
+model WorldEvent { id String @id @default(uuid()) kingdomId String type String title String body String createdAt DateTime @default(now()) }
+model SimulationTick { id String @id @default(uuid()) kingdomId String year Int season String createdAt DateTime @default(now()) }

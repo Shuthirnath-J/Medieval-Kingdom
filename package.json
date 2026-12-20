@@ -1,0 +1,16 @@
+{
+  "name": "medieval-kingdom",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "npm run dev -w @medieval/api",
+    "dev:web": "npm run dev -w @medieval/web",
+  "build": "npm run build -w @medieval/game-core && npm run build -w @medieval/api && npm run build -w @medieval/web",
+    "test": "npm run test -w @medieval/game-core",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w @medieval/api",
+    "db:seed": "npm run prisma:seed -w @medieval/api"
+  },
+  "devDependencies": {}
+}
